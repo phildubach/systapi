@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily backup of Systa SQLite database
+
+[Timer]
+# Run once per day at 00:00 (adjust e.g. to *-*-* 03:00:00 if preferred).
+OnCalendar=daily
+# Run missed backup on next boot if the system was powered off.
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,25 @@
+[Unit]
+Description=Systa heating and solar controller monitoring daemon
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Adjust User/Group as needed. For local serial devices (e.g. /dev/ttyUSB0),
+# ensure the user is in the dialout group (or add SupplementaryGroups=dialout).
+User=systa
+Group=systa
+WorkingDirectory=/opt/systapi
+StateDirectory=systapi
+
+# Update --port (e.g. /dev/ttyUSB0 or socket://<host>:<port>) and paths as needed.
+# If using uv instead of a system/venv python3 with pyserial installed:
+# ExecStart=/usr/local/bin/uv run --script /opt/systapi/systa_daemon.py --port socket://<host>:<port> --database /var/lib/systapi/systa.sqlite
+ExecStart=/usr/bin/python3 /opt/systapi/systa_daemon.py --port socket://<host>:<port> --database /var/lib/systapi/systa.sqlite
+
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

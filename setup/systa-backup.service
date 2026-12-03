@@ -1,0 +1,13 @@
+[Unit]
+Description=Backup live Systa SQLite database
+
+[Service]
+Type=oneshot
+# Use the same User/Group and database path as systa-daemon.service.
+User=systa
+Group=systa
+StateDirectory=systapi systapi/backups
+
+# systa_backup.py uses only the Python standard library.
+ExecStart=/usr/bin/python3 /opt/systapi/systa_backup.py --database /var/lib/systapi/systa.sqlite --output-dir /var/lib/systapi/backups
+NoNewPrivileges=true
